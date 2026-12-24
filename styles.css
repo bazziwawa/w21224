@@ -878,7 +878,7 @@ a {
 
 .card-front {
   background: linear-gradient(145deg, #fffbf4, #ffe8c2);
-  color: var(--text);
+  color: #26211d;
   transform: rotateY(180deg);
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
 }
@@ -891,7 +891,7 @@ a {
 .card-name {
   font-size: 0.78rem;
   font-weight: 800;
-  color: var(--text);
+  color: #26211d;
 }
 
 .game-result {
