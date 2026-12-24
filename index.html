@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>果漾室 Lab｜鮮果實驗・活力每一口</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 全頁 Three.js 未來感 3D 透明飲品吧背景 -->
+  <canvas id="scene-canvas" class="scene-canvas" aria-hidden="true"></canvas>
+
+  <!-- 導覽列 -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#hero" class="brand-logo" aria-label="果漾室 Lab 首頁">
+        <span class="logo-dot" aria-hidden="true"></span>
+        <span>果漾室</span>
+        <span class="logo-lab">Lab</span>
+      </a>
+      <nav class="nav-links" aria-label="主導覽">
+        <a href="#story">品牌故事</a>
+        <a href="#menu">招牌菜單</a>
+        <a href="#forest-game">神秘森林</a>
+        <a href="#store">門市資訊</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 區塊 1：大圖主視覺 -->
+    <section id="hero" class="hero">
+      <div class="hero-media">
+        <img
+          src="images/hero-banner.jpg"
+          alt="果漾室 Lab 鮮果茶、氣泡飲與芒果冰沙主視覺"
+          class="hero-img"
+        />
+        <div class="hero-overlay"></div>
+      </div>
+      <div class="container hero-content">
+        <span class="hero-badge">FRESH FRUIT DRINK LAB</span>
+        <h1>
+          把每一顆新鮮水果<br />
+          <span class="text-gradient">變成清爽的一杯</span>
+        </h1>
+        <p class="hero-subtitle">
+          果漾室 Lab 嚴選台灣當季鮮果，搭配現萃茶湯與綿密氣泡，調配出最剛好的酸甜比例。
+        </p>
+        <div class="hero-actions">
+          <a href="#menu" class="btn btn-primary">探索招牌菜單</a>
+          <a href="#story" class="btn btn-secondary">認識品牌</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 區塊 2：品牌故事 -->
+    <section id="story" class="section story-section">
+      <div class="container story-grid">
+        <div class="story-text">
+          <span class="section-tag">BRAND STORY</span>
+          <h2>果漾室的<br />新鮮風味實驗</h2>
+          <p>
+            我們相信，一杯好喝的飲料不需要繁複的糖漿與香料。果漾室 Lab 從「每天現切水果」開始，把台灣小農栽種的柳橙、百香果、愛文芒果與檸檬，當成實驗室裡最珍貴的原料。
+          </p>
+          <p>
+            透過反覆測試茶湯焙度、果肉比例與氣泡細緻度，我們只留下喝完依然清爽、讓人想再來一杯的配方。
+          </p>
+        </div>
+
+        <div class="story-cards">
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">01</div>
+            <div>
+              <h3>每日產地鮮果</h3>
+              <p>合作果園直送，保留水果最飽滿的香氣與自然酸甜。</p>
+            </div>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">02</div>
+            <div>
+              <h3>黃金酸甜配方</h3>
+              <p>每杯飲料都標示建議甜度與冰塊，第一次點也不踩雷。</p>
+            </div>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">03</div>
+            <div>
+              <h3>現萃茶與氣泡</h3>
+              <p>輕焙四季春茶底與細緻強氣泡水，襯托出層次感。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 區塊 3：招牌菜單 -->
+    <section id="menu" class="section menu-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">SIGNATURE MENU</span>
+          <h2>招牌菜單</h2>
+          <p>點選分類切換飲品，點擊任一杯飲料可查看推薦甜度、冰塊與風味介紹。</p>
+        </div>
+
+        <!-- 分類切換按鈕 -->
+        <div class="filter-tabs" role="tablist" aria-label="飲料分類">
+          <button class="tab-btn is-active" data-category="鮮果茶" role="tab" aria-selected="true">
+            鮮果茶
+          </button>
+          <button class="tab-btn" data-category="氣泡飲" role="tab" aria-selected="false">
+            氣泡飲
+          </button>
+          <button class="tab-btn" data-category="冰沙" role="tab" aria-selected="false">
+            冰沙
+          </button>
+        </div>
+
+        <!-- 飲料卡片容器（由 script.js 動態產生） -->
+        <div id="menu-grid" class="menu-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 區塊 3.5：神秘森林 3D 記憶翻牌小遊戲 -->
+    <section id="forest-game" class="section forest-section">
+      <canvas id="forest-canvas" class="forest-canvas" aria-hidden="true"></canvas>
+      <div class="container forest-container">
+        <div class="section-header forest-header">
+          <span class="section-tag forest-tag">3D MINI GAME</span>
+          <h2>神秘森林：記憶翻牌挑戰</h2>
+          <p>在 <strong>120 秒內</strong>翻開並配對全部 <strong>16 對（32 張）</strong>神秘鮮果卡片，就能獲得第二杯半價折扣碼！</p>
+        </div>
+
+        <div class="game-hud">
+          <div class="hud-pill">
+            <span class="hud-label">剩餘時間</span>
+            <strong id="game-timer">120</strong>
+            <span class="hud-unit">秒</span>
+          </div>
+          <div class="hud-pill">
+            <span class="hud-label">已翻步數</span>
+            <strong id="game-moves">0</strong>
+          </div>
+          <div class="hud-pill">
+            <span class="hud-label">配對進度</span>
+            <strong id="game-matches">0 / 16</strong>
+          </div>
+          <button type="button" id="game-start-btn" class="btn btn-primary btn-sm">
+            開始遊戲
+          </button>
+        </div>
+
+        <div id="game-board" class="game-board" aria-label="神秘森林記憶翻牌遊戲盤面"></div>
+
+        <!-- 過關 / 失敗提示 -->
+        <div id="game-result" class="game-result" hidden>
+          <h3 id="result-title"></h3>
+          <p id="result-desc"></p>
+          <div id="reward-box" class="reward-box" hidden>
+            <span class="reward-label">專屬折扣碼（第二杯半價）</span>
+            <div class="reward-code-row">
+              <code id="discount-code">FOREST50</code>
+              <button type="button" id="copy-code-btn" class="btn btn-primary btn-sm">
+                一鍵複製
+              </button>
+            </div>
+            <p id="copy-feedback" class="copy-feedback" aria-live="polite"></p>
+          </div>
+          <button type="button" id="game-retry-btn" class="btn btn-secondary btn-sm">
+            再玩一次
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 區塊 4：門市資訊 -->
+    <section id="store" class="section store-section">
+      <div class="container">
+        <div class="store-card">
+          <div class="store-info">
+            <span class="section-tag">VISIT US</span>
+            <h2>門市資訊</h2>
+            <p class="store-note">
+              （此網站為虛構品牌展示範例，以下地址與電話僅供排版示範）
+            </p>
+            <dl class="info-list">
+              <div>
+                <dt>品牌旗艦店</dt>
+                <dd>台北市大安區果漾路 128 號 1 樓</dd>
+              </div>
+              <div>
+                <dt>營業時間</dt>
+                <dd>每日 10:30 – 21:30（無公休）</dd>
+              </div>
+              <div>
+                <dt>聯絡電話</dt>
+                <dd>(02) 2345-6789</dd>
+              </div>
+              <div>
+                <dt>交通方式</dt>
+                <dd>捷運忠孝敦化站 3 號出口步行約 5 分鐘</dd>
+              </div>
+            </dl>
+          </div>
+          <div class="store-visual">
+            <div class="store-badge-box">
+              <p class="store-badge-title">今日主打</p>
+              <p class="store-badge-drink">百香柳橙鮮果茶</p>
+              <p class="store-badge-desc">微糖・少冰，下午茶清爽首選。</p>
+              <a href="#menu" class="btn btn-primary btn-sm">回菜單看看</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-brand">果漾室 Lab</p>
+      <p class="footer-copy">© 2026 果漾室 Lab（虛構示範品牌）. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- 飲料詳情彈出視窗 -->
+  <div id="drink-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-backdrop" data-close-modal="true"></div>
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="modal-close-btn" aria-label="關閉視窗">×</button>
+      <div class="modal-media">
+        <img id="modal-img" src="" alt="" />
+      </div>
+      <div class="modal-body">
+        <span id="modal-category" class="modal-category"></span>
+        <h3 id="modal-title"></h3>
+        <p id="modal-price" class="modal-price"></p>
+        <p id="modal-desc" class="modal-desc"></p>
+        <div class="modal-specs">
+          <div class="spec-item">
+            <span class="spec-label">建議甜度</span>
+            <strong id="modal-sugar"></strong>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">建議冰塊</span>
+            <strong id="modal-ice"></strong>
+          </div>
+        </div>
+        <p id="modal-note" class="modal-note"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
